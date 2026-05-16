@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { XIcon, GitBranchIcon, CheckCircleIcon, WarningDiamondIcon } from '@phosphor-icons/react'
 import { cn } from '@shared/lib/utils'
+import { NavLink } from 'react-router'
 
 interface NavTab {
   id: string
@@ -38,9 +39,10 @@ export function Navbar({ tabs: initialTabs = DEFAULT_TABS }: NavbarProps) {
       {/* Tab bar */}
       <div className="flex items-stretch overflow-x-auto scrollbar-none h-8">
         {tabs.map(tab => (
-          <button
+          <NavLink
             key={tab.id}
             onClick={() => setActiveId(tab.id)}
+						to={tab.path}
             className={cn(
               'flex items-center gap-1.5 px-3 border-r border-[#313244] whitespace-nowrap shrink-0 cursor-pointer transition-colors duration-100',
               activeId === tab.id
@@ -63,7 +65,7 @@ export function Navbar({ tabs: initialTabs = DEFAULT_TABS }: NavbarProps) {
             >
               <XIcon size={10} />
             </span>
-          </button>
+          </NavLink>
         ))}
 
         {/* Right-side hint */}
