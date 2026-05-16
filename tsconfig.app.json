@@ -15,6 +15,18 @@
     "noEmit": true,
     "jsx": "react-jsx",
 
+    /* Path aliases */
+    "baseUrl": ".",
+    "paths": {
+      "@shared/*": ["src/shared/*"],
+      "@shared/ui/*": ["src/shared/components/ui/*"],
+      "@shared/components/*": ["src/shared/components/*"],
+      "@shared/hooks/*": ["src/shared/hooks/*"],
+      "@shared/utils/*": ["src/shared/utils/*"],
+      "@shared/assets/*": ["src/shared/assets/*"],
+      "@modules/*": ["src/modules/*"]
+    },
+
     /* Linting */
     "noUnusedLocals": true,
     "noUnusedParameters": true,
